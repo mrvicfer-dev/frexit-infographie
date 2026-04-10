@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FREXIT — Ce qui se passerait vraiment</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap');
+
+  :root {
+    --noir: #0a0a0a;
+    --rouge: #c0392b;
+    --rouge-vif: #e74c3c;
+    --or: #f39c12;
+    --or-pale: #f8c471;
+    --gris: #1a1a1a;
+    --gris-mid: #2a2a2a;
+    --gris-light: #3a3a3a;
+    --blanc: #f0ece4;
+    --blanc-dim: #b0ab9f;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--noir);
+    color: var(--blanc);
+    font-family: 'IBM Plex Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(10,10,10,0.95);
+    border-bottom: 1px solid var(--gris-light);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 52px;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.15em;
+    color: var(--rouge);
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 0;
+  }
+
+  .nav-tab {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0 1.1rem;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--blanc-dim);
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .nav-tab:hover { color: var(--blanc); }
+  .nav-tab.active {
+    color: var(--or);
+    border-bottom-color: var(--or);
+  }
+
+  .nav-source {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.55rem;
+    color: var(--gris-light);
+    letter-spacing: 0.05em;
+  }
+
+  /* PANELS */
+  .panel {
+    display: none;
+    padding: 72px 0 0 0;
+    min-height: 100vh;
+    animation: fadeIn 0.35s ease;
+  }
+  .panel.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* PANEL 0 — INTRO */
+  .intro-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: calc(100vh - 52px);
+  }
+
+  .intro-left {
+    background: var(--rouge);
+    padding: 4rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .intro-left::before {
+    content: 'F';
+    position: absolute;
+    bottom: -2rem;
+    right: -1rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22rem;
+    color: rgba(0,0,0,0.15);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .intro-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(240,236,228,0.6);
+    margin-bottom: 1.5rem;
+  }
+
+  .intro-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5.5rem;
+    line-height: 0.9;
+    letter-spacing: 0.03em;
+    color: var(--blanc);
+    margin-bottom: 1rem;
+  }
+
+  .intro-sub {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(240,236,228,0.85);
+    line-height: 1.5;
+    max-width: 340px;
+    margin-bottom: 2.5rem;
+  }
+
+  .intro-right {
+    background: var(--gris);
+    padding: 4rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .paradox-box {
+    border-left: 3px solid var(--or);
+    padding: 1.2rem 1.5rem;
+    background: rgba(243,156,18,0.06);
+  }
+
+  .paradox-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 0.5rem;
+  }
+
+  .paradox-text {
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--blanc);
+  }
+
+  .modules-preview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-top: 1rem;
+  }
+
+  .module-chip {
+    background: var(--gris-mid);
+    border: 1px solid var(--gris-light);
+    padding: 0.7rem 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .module-chip:hover {
+    border-color: var(--or);
+    background: rgba(243,156,18,0.08);
+  }
+
+  .chip-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--rouge);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .chip-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blanc-dim);
+    line-height: 1.4;
+  }
+
+  /* SHARED PANEL STRUCTURE */
+  .panel-header {
+    background: var(--gris);
+    border-bottom: 1px solid var(--gris-light);
+    padding: 2.5rem 3.5rem 2rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: start;
+    gap: 2rem;
+  }
+
+  .panel-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: var(--rouge);
+    line-height: 1;
+    opacity: 0.7;
+  }
+
+  .panel-title-block {}
+
+  .panel-horizon {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 0.4rem;
+  }
+
+  .panel-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+
+  .panel-desc {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--blanc-dim);
+    margin-top: 0.5rem;
+    line-height: 1.5;
+    max-width: 480px;
+  }
+
+  .alert-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+
+  .alert-critique { border-color: var(--rouge-vif); color: var(--rouge-vif); background: rgba(231,76,60,0.08); }
+  .alert-majeur { border-color: var(--or); color: var(--or); background: rgba(243,156,18,0.08); }
+  .alert-structurel { border-color: #8e44ad; color: #a569bd; background: rgba(142,68,173,0.08); }
+  .alert-note { border-color: #27ae60; color: #58d68d; background: rgba(39,174,96,0.08); }
+
+  /* CONTENT AREAS */
+  .panel-body {
+    padding: 2.5rem 3.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--gris-light);
+    border: 1px solid var(--gris-light);
+  }
+
+  .kpi {
+    background: var(--gris);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .kpi-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blanc-dim);
+  }
+
+  .kpi-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--blanc);
+  }
+
+  .kpi-val.danger { color: var(--rouge-vif); }
+  .kpi-val.warning { color: var(--or); }
+  .kpi-val.neutral { color: var(--blanc-dim); }
+
+  .kpi-sub {
+    font-size: 0.72rem;
+    font-weight: 300;
+    color: var(--blanc-dim);
+    line-height: 1.4;
+  }
+
+  .kpi-src {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.5rem;
+    color: var(--gris-light);
+    margin-top: 0.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* SCENARIO TABLE */
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: 180px 1fr 1fr 1fr;
+    border: 1px solid var(--gris-light);
+  }
+
+  .sg-head {
+    background: var(--gris-mid);
+    padding: 0.7rem 1rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blanc-dim);
+    border-bottom: 1px solid var(--gris-light);
+    border-right: 1px solid var(--gris-light);
+  }
+
+  .sg-head:last-child { border-right: none; }
+
+  .sg-label {
+    background: var(--gris-mid);
+    padding: 1rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    color: var(--blanc-dim);
+    border-right: 1px solid var(--gris-light);
+    border-bottom: 1px solid var(--gris-light);
+    display: flex;
+    align-items: center;
+  }
+
+  .sg-cell {
+    background: var(--gris);
+    padding: 1rem;
+    border-right: 1px solid var(--gris-light);
+    border-bottom: 1px solid var(--gris-light);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .sg-cell:last-child { border-right: none; }
+
+  .sg-cell .val-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    line-height: 1;
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .sg-cell .val-sub {
+    font-size: 0.72rem;
+    font-weight: 300;
+    color: var(--blanc-dim);
+  }
+
+  .cell-ok { color: var(--blanc); }
+  .cell-warn { color: var(--or); }
+  .cell-danger { color: var(--rouge-vif); }
+
+  /* ANNOTATION BLOCKS */
+  .annotation-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+
+  .annotation {
+    background: var(--gris);
+    border-top: 2px solid;
+    padding: 1.2rem;
+  }
+
+  .annotation-rouge { border-top-color: var(--rouge); }
+  .annotation-or { border-top-color: var(--or); }
+  .annotation-violet { border-top-color: #8e44ad; }
+  .annotation-vert { border-top-color: #27ae60; }
+
+  .ann-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blanc-dim);
+    margin-bottom: 0.5rem;
+  }
+
+  .ann-text {
+    font-size: 0.82rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--blanc);
+  }
+
+  .ann-figure {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    line-height: 1;
+    margin-top: 0.5rem;
+  }
+
+  /* BAR CHART */
+  .bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .bar-row {
+    display: grid;
+    grid-template-columns: 180px 1fr auto;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .bar-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blanc-dim);
+    text-align: right;
+  }
+
+  .bar-track {
+    background: var(--gris-mid);
+    height: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    transition: width 0.8s cubic-bezier(0.16,1,0.3,1);
+    position: relative;
+  }
+
+  .bar-fill::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08));
+  }
+
+  .bar-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    min-width: 60px;
+    text-align: right;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--rouge), var(--or), var(--gris-light));
+  }
+
+  .tl-item {
+    position: relative;
+    padding: 0 0 2rem 1.5rem;
+  }
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -0.3rem;
+    top: 0.4rem;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--or);
+  }
+
+  .tl-horizon {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 0.4rem;
+  }
+
+  .tl-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.4rem;
+  }
+
+  .tl-text {
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: var(--blanc-dim);
+    line-height: 1.6;
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blanc-dim);
+    border-bottom: 1px solid var(--gris-light);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .verdict-box {
+    background: rgba(192,57,43,0.08);
+    border: 1px solid var(--rouge);
+    padding: 1.5rem;
+  }
+
+  .verdict-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--rouge-vif);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+
+  .verdict-text {
+    font-size: 0.82rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--blanc);
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    background: var(--gris-mid);
+    border: 1px solid var(--gris-light);
+    color: var(--blanc-dim);
+  }
+
+  .footer-strip {
+    border-top: 1px solid var(--gris-light);
+    padding: 1.2rem 3.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--gris);
+  }
+
+  .footer-strip span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gris-light);
+  }
+
+  @media (max-width: 900px) {
+    .intro-hero { grid-template-columns: 1fr; }
+    .panel-header { grid-template-columns: auto 1fr; }
+    .alert-badge { display: none; }
+    .two-col { grid-template-columns: 1fr; }
+    .scenario-grid { grid-template-columns: 1fr 1fr; }
+    .sg-head:nth-child(n+3), .sg-cell:nth-child(4n), .sg-label { display: block; }
+    .kpi-row { grid-template-columns: 1fr 1fr; }
+    .bar-row { grid-template-columns: 120px 1fr auto; }
+    .bar-label { font-size: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">FREXIT / Prospective</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPanel(0)">Intro</button>
+    <button class="nav-tab" onclick="showPanel(1)">① Choc Financier</button>
+    <button class="nav-tab" onclick="showPanel(2)">② Commerce</button>
+    <button class="nav-tab" onclick="showPanel(3)">③ Modèle Social</button>
+    <button class="nav-tab" onclick="showPanel(4)">④ Ce qui ne change pas</button>
+    <button class="nav-tab" onclick="showPanel(5)">Verdict</button>
+  </div>
+  <div class="nav-source">Données : INSEE · AFT · Douanes · S&P · 2025–2026</div>
+</nav>
+
+<!-- PANEL 0 — INTRO -->
+<div class="panel active" id="p0">
+  <div class="intro-hero">
+    <div class="intro-left">
+      <div class="intro-eyebrow">Analyse prospective · Avril 2026</div>
+      <div class="intro-title">FREXIT —<br>Ce qui se<br>passerait<br>vraiment</div>
+      <div class="intro-sub">Ni nostalgie souverainiste, ni propagande bruxelloise. Une lecture froide par indicateurs.</div>
+    </div>
+    <div class="intro-right">
+      <div class="paradox-box">
+        <div class="paradox-label">Le paradoxe central</div>
+        <div class="paradox-text">L'UE est effectivement un vecteur du socialisme français à l'export — RGPD, DSA, surveillance fiscale. Mais sortir de l'UE ne <em>détruit</em> pas le socialisme français. Ça le rend <strong>insolvable</strong>. Ce sont deux problèmes distincts.</div>
+      </div>
+      <div class="paradox-box" style="border-left-color: var(--rouge);">
+        <div class="paradox-label" style="color: var(--rouge);">Ce que cette analyse couvre</div>
+        <div class="paradox-text">4 blocs d'impact, 3 horizons temporels (1 an / 5 ans / 10 ans), données officielles à jour (INSEE, AFT, Douanes françaises, S&P).</div>
+      </div>
+      <div>
+        <div class="section-label">Les 4 blocs du diagnostic</div>
+        <div class="modules-preview">
+          <div class="module-chip" onclick="showPanel(1)">
+            <div class="chip-num">①</div>
+            <div class="chip-label">Choc<br>Financier</div>
+          </div>
+          <div class="module-chip" onclick="showPanel(2)">
+            <div class="chip-num">②</div>
+            <div class="chip-label">Commerce<br>& PIB</div>
+          </div>
+          <div class="module-chip" onclick="showPanel(3)">
+            <div class="chip-num">③</div>
+            <div class="chip-label">Modèle<br>Social</div>
+          </div>
+          <div class="module-chip" onclick="showPanel(4)">
+            <div class="chip-num">④</div>
+            <div class="chip-label">Ce qui ne<br>change PAS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-strip">
+    <span>Sources : INSEE · Agence France Trésor · DGDDI · S&P · Fitch · Caisse des Dépôts</span>
+    <span>Toutes données en date d'avril 2026</span>
+  </div>
+</div>
+
+<!-- PANEL 1 — CHOC FINANCIER -->
+<div class="panel" id="p1">
+  <div class="panel-header">
+    <div class="panel-num">01</div>
+    <div class="panel-title-block">
+      <div class="panel-horizon">Impact J+1 → M+12</div>
+      <div class="panel-title">Le Choc Financier</div>
+      <div class="panel-desc">La France emprunte aujourd'hui à 3,8% sur 10 ans, déjà dégradée par deux agences. Hors zone euro, les marchés priceront immédiatement un risque souverain sans filet institutionnel.</div>
+    </div>
+    <div class="alert-badge alert-critique">Impact : Critique</div>
+  </div>
+  <div class="panel-body">
+
+    <!-- KPIs actuels -->
+    <div>
+      <div class="section-label">Situation actuelle — Point de départ réel (données avril 2026)</div>
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">OAT 10 ans (aujourd'hui)</div>
+          <div class="kpi-val warning">3,8%</div>
+          <div class="kpi-sub">Proche du plus haut depuis 2009. En hausse depuis la dissolution de juin 2024.</div>
+          <div class="kpi-src">Agence France Trésor · Mars 2026</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Spread France/Allemagne</div>
+          <div class="kpi-val warning">+80 pb</div>
+          <div class="kpi-sub">Était à 50 pb avant la dissolution. +30 pb de prime politique permanente depuis.</div>
+          <div class="kpi-src">Caisse des Dépôts · Jan. 2026</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Dette publique brute</div>
+          <div class="kpi-val danger">3 482 Md€</div>
+          <div class="kpi-sub">117,4% du PIB au T3 2025. Record absolu. +65,9 Md€ en un trimestre.</div>
+          <div class="kpi-src">INSEE · Informations rapides 322/2025</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Charge de la dette 2025</div>
+          <div class="kpi-val danger">~58 Md€</div>
+          <div class="kpi-sub">Estimé 67 Md€ fin 2025. Déjà supérieure au budget défense. 2e poste du budget État.</div>
+          <div class="kpi-src">Horloge de la dette publique · 2026</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Notation souveraine</div>
+          <div class="kpi-val danger">A+</div>
+          <div class="kpi-sub">Dégradée par Fitch (sept. 2025) et S&P (oct. 2025). Était AA- avant 2024.</div>
+          <div class="kpi-src">S&P / Fitch · Oct. 2025</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Déficit public 2025</div>
+          <div class="kpi-val warning">5,1%</div>
+          <div class="kpi-sub">152,5 Md€. Objectif 3% fixé à 2027. Prélèvements obligatoires : 43,6% du PIB.</div>
+          <div class="kpi-src">INSEE · Mars 2026</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scénario choc taux -->
+    <div>
+      <div class="section-label">Projection taux souverain post-Frexit — 3 scénarios</div>
+      <div class="scenario-grid">
+        <div class="sg-head">Indicateur</div>
+        <div class="sg-head">Scénario doux<br><span style="color:var(--blanc-dim);font-size:0.5rem">Sortie négociée, calme</span></div>
+        <div class="sg-head">Scénario central<br><span style="color:var(--blanc-dim);font-size:0.5rem">Turbulences marchés</span></div>
+        <div class="sg-head">Scénario dur<br><span style="color:var(--blanc-dim);font-size:0.5rem">Panique / crise souveraine</span></div>
+
+        <div class="sg-label">Taux souverain 10 ans<br>(M+6)</div>
+        <div class="sg-cell cell-warn"><span class="val-big">6–7%</span><span class="val-sub">+2–3 pts vs aujourd'hui</span></div>
+        <div class="sg-cell cell-danger"><span class="val-big">8–10%</span><span class="val-sub">Niveau pré-crise italienne</span></div>
+        <div class="sg-cell cell-danger"><span class="val-big">12–15%</span><span class="val-sub">Territoire grec 2011</span></div>
+
+        <div class="sg-label">Charge de la dette<br>(an +1)</div>
+        <div class="sg-cell cell-warn"><span class="val-big">~100 Md€</span><span class="val-sub">+65% vs 2025</span></div>
+        <div class="sg-cell cell-danger"><span class="val-big">~140 Md€</span><span class="val-sub">Dépasse l'éducation nationale</span></div>
+        <div class="sg-cell cell-danger"><span class="val-big">>200 Md€</span><span class="val-sub">Budget ingérable</span></div>
+
+        <div class="sg-label">Taux de change<br>franc/euro (si sortie €)</div>
+        <div class="sg-cell cell-warn"><span class="val-big">-15%</span><span class="val-sub">Dépréciation rapide</span></div>
+        <div class="sg-cell cell-danger"><span class="val-big">-25–30%</span><span class="val-sub">Effet livre sterling Brexit</span></div>
+        <div class="sg-cell cell-danger"><span class="val-big">-40%+</span><span class="val-sub">Choc de confiance majeur</span></div>
+
+        <div class="sg-label">Dette en % du PIB<br>(an +1)</div>
+        <div class="sg-cell cell-warn"><span class="val-big">125%</span><span class="val-sub">Hausse mécanique + choc</span></div>
+        <div class="sg-cell cell-danger"><span class="val-big">135%</span><span class="val-sub">Trajectoire non soutenable</span></div>
+        <div class="sg-cell cell-danger"><span class="val-big">150%+</span><span class="val-sub">Défaut ou restructuration</span></div>
+      </div>
+    </div>
+
+    <div class="annotation-row">
+      <div class="annotation annotation-rouge">
+        <div class="ann-title">Référence Brexit</div>
+        <div class="ann-text">La livre sterling a perdu 15% en 48h après le vote de juin 2016. Et le Royaume-Uni avait sa propre monnaie depuis toujours — pas besoin de réintroduire une devise.</div>
+      </div>
+      <div class="annotation annotation-or">
+        <div class="ann-title">Référence Grèce 2012</div>
+        <div class="ann-text">Les taux grecs ont atteint 35%. Même sans Frexit, la dynamique française actuelle inquiète : deux dégradations notations en 3 mois (Fitch + S&P) à l'automne 2025.</div>
+      </div>
+      <div class="annotation annotation-violet">
+        <div class="ann-title">Le problème de la dette existante</div>
+        <div class="ann-text">3 482 Md€ libellés en euros. Si rédenominée en francs = défaut partiel de facto. Si conservée en euros avec un franc qui se déprécie = poids réel explose automatiquement.</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-strip">
+    <span>Sources : Agence France Trésor · INSEE · S&P Global · Fitch Ratings · Caisse des Dépôts</span>
+    <span>Horizons : J+1 à M+12</span>
+  </div>
+</div>
+
+<!-- PANEL 2 — COMMERCE -->
+<div class="panel" id="p2">
+  <div class="panel-header">
+    <div class="panel-num">02</div>
+    <div class="panel-title-block">
+      <div class="panel-horizon">Impact 1 à 5 ans</div>
+      <div class="panel-title">Commerce & Économie réelle</div>
+      <div class="panel-desc">Les exportations françaises vers l'UE représentent la majorité du commerce extérieur. Un retour aux tarifs OMC frappe l'industrie, l'agroalimentaire et les services financiers directement.</div>
+    </div>
+    <div class="alert-badge alert-majeur">Impact : Majeur</div>
+  </div>
+  <div class="panel-body">
+
+    <!-- Commerce KPIs -->
+    <div>
+      <div class="section-label">Photographie du commerce extérieur français (2024–2025)</div>
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">Exportations totales 2024</div>
+          <div class="kpi-val">598 Md€</div>
+          <div class="kpi-sub">En baisse de 1,6% vs 2023. Automobile et hydrocarbures en recul.</div>
+          <div class="kpi-src">DGDDI · Douanes françaises · 2024</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Part vers l'UE</div>
+          <div class="kpi-val warning">~58%</div>
+          <div class="kpi-sub">58% des exportations franciliennes vers Europe. L'UE est de loin le premier débouché.</div>
+          <div class="kpi-src">CCI Paris-IDF / Douanes · 2024</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Impact droits de douane OMC</div>
+          <div class="kpi-val danger">+4–20%</div>
+          <div class="kpi-sub">+4–5% sur biens industriels. +15–20% sur agroalimentaire (viande, produits laitiers).</div>
+          <div class="kpi-src">Tarifs OMC standards hors accord préférentiel</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Exportations vers USA 2025</div>
+          <div class="kpi-val danger">–13%</div>
+          <div class="kpi-sub">Hors aéronautique. Vins -39%, spiritueux -47%, parfums -25%. Avant même le Frexit.</div>
+          <div class="kpi-src">DGDDI · Douanes françaises · T4 2025</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Secteurs exposés -->
+    <div>
+      <div class="section-label">Secteurs exposés au choc tarifaire — perte de compétitivité estimée</div>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <div class="bar-label">Agroalimentaire</div>
+          <div class="bar-track"><div class="bar-fill" style="width:90%;background:var(--rouge-vif);"></div></div>
+          <div class="bar-num" style="color:var(--rouge-vif)">+15–20%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Automobile</div>
+          <div class="bar-track"><div class="bar-fill" style="width:75%;background:var(--rouge);"></div></div>
+          <div class="bar-num" style="color:var(--rouge)">+10–15%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Biens industriels</div>
+          <div class="bar-track"><div class="bar-fill" style="width:55%;background:var(--or);"></div></div>
+          <div class="bar-num" style="color:var(--or)">+4–5%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Aéronautique / Airbus</div>
+          <div class="bar-track"><div class="bar-fill" style="width:70%;background:var(--rouge);"></div></div>
+          <div class="bar-num" style="color:var(--rouge)">Coopér. menacée</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Services financiers</div>
+          <div class="bar-track"><div class="bar-fill" style="width:65%;background:var(--rouge);"></div></div>
+          <div class="bar-num" style="color:var(--rouge)">Passeport perdu</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Luxe / parfums</div>
+          <div class="bar-track"><div class="bar-fill" style="width:35%;background:var(--or-pale);"></div></div>
+          <div class="bar-num" style="color:var(--or-pale)">Modéré</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PIB et inflation -->
+    <div class="two-col">
+      <div>
+        <div class="section-label">Impact PIB — Projections 5 ans post-Frexit</div>
+        <div class="scenario-grid" style="grid-template-columns: 120px 1fr 1fr 1fr;">
+          <div class="sg-head">Horizon</div>
+          <div class="sg-head">Optimiste</div>
+          <div class="sg-head">Central</div>
+          <div class="sg-head">Pessimiste</div>
+          <div class="sg-label">An 1</div>
+          <div class="sg-cell cell-warn"><span class="val-big">–3%</span></div>
+          <div class="sg-cell cell-danger"><span class="val-big">–6%</span></div>
+          <div class="sg-cell cell-danger"><span class="val-big">–10%</span></div>
+          <div class="sg-label">An 5</div>
+          <div class="sg-cell cell-warn"><span class="val-big">–5%</span></div>
+          <div class="sg-cell cell-danger"><span class="val-big">–12%</span></div>
+          <div class="sg-cell cell-danger"><span class="val-big">–20%</span></div>
+        </div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:0.55rem;color:var(--gris-light);margin-top:0.5rem">Référence : modèles post-Brexit Oxford Economics / NIESR adaptés</div>
+      </div>
+      <div>
+        <div class="section-label">Inflation cumulée post-Frexit — Référence Brexit +2 à +4 pts</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-horizon">M+1 à M+6</div>
+            <div class="tl-title">Choc import immédiat</div>
+            <div class="tl-text">Dépréciation du franc → renchérissement des importations (énergie, matières premières). Inflation +3 à +5 pts.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-horizon">An 1 à An 3</div>
+            <div class="tl-title">Spiral prix / salaires</div>
+            <div class="tl-text">Pression salariale, indexation partielle. Inflation cumulée +8 à +12 pts vs scénario sans Frexit.</div>
+          </div>
+          <div class="tl-item" style="padding-bottom:0">
+            <div class="tl-horizon">An 3 à An 5</div>
+            <div class="tl-title">Dépréciation monétaire chronique</div>
+            <div class="tl-text">Si la Banque de France monétise la dette (probable), inflation structurellement haute. Épargne nominale détruite.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-strip">
+    <span>Sources : DGDDI Douanes françaises · CCI Paris-IDF · Tarifs OMC · Modèles Oxford Economics</span>
+    <span>Horizons : 1 an → 5 ans</span>
+  </div>
+</div>
+
+<!-- PANEL 3 — MODÈLE SOCIAL -->
+<div class="panel" id="p3">
+  <div class="panel-header">
+    <div class="panel-num">03</div>
+    <div class="panel-title-block">
+      <div class="panel-horizon">Impact 5 à 10 ans</div>
+      <div class="panel-title">L'implosion du Modèle Social</div>
+      <div class="panel-desc">Le système français à redistribution est bâti sur deux piliers : capacité d'emprunt illimitée à bas coût, et croissance économique pour financer les cotisations. Le Frexit fracasse les deux simultanément.</div>
+    </div>
+    <div class="alert-badge alert-structurel">Impact : Structurel</div>
+  </div>
+  <div class="panel-body">
+
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-label">Dépenses publiques 2025</div>
+        <div class="kpi-val danger">57,2%</div>
+        <div class="kpi-sub">Du PIB. En hausse continue. 1 695 Md€ de dépenses totales (+70 Md€ en valeur vs 2024).</div>
+        <div class="kpi-src">INSEE · Mars 2026</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Prélèvements obligatoires</div>
+        <div class="kpi-val warning">43,6%</div>
+        <div class="kpi-sub">Du PIB en 2025. En hausse vs 42,8% en 2024. Parmi les plus élevés de l'OCDE.</div>
+        <div class="kpi-src">INSEE · Mars 2026</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Déficit social (Sécu) 2025</div>
+        <div class="kpi-val danger">–23 Md€</div>
+        <div class="kpi-sub">Projeté. La CADES (caisse de remboursement) a atteint son plafond dès 2024.</div>
+        <div class="kpi-src">Horloge de la dette · 2026</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Charge de la dette (est. 2025)</div>
+        <div class="kpi-val danger">~67 Md€</div>
+        <div class="kpi-sub">2e poste du budget État. Supérieur au budget Défense. Grimpe mécaniquement.</div>
+        <div class="kpi-src">Horloge de la dette / AFT · 2026</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <div class="section-label">Mécanisme d'effondrement — la séquence logique</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-horizon">Immédiat</div>
+            <div class="tl-title">Explosion du coût de la dette</div>
+            <div class="tl-text">La charge passe de ~67 Md€ à 100–200 Md€ selon le scénario. Dévore les marges budgétaires. Les arbitrages deviennent impossibles.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-horizon">An 2–3</div>
+            <div class="tl-title">Coupes ou monétisation</div>
+            <div class="tl-text">Deux issues : réduction forcée des prestations (retraites, santé), ou activation de la planche à billets. Les deux appauvrissent les ménages.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-horizon">An 5–10</div>
+            <div class="tl-title">Dégradation des services</div>
+            <div class="tl-text">Les services publics ne disparaissent pas — ils se dégradent. Financement par hausse d'impôts ou inflation. Le socialisme survit, ruiné.</div>
+          </div>
+          <div class="tl-item" style="padding-bottom:0">
+            <div class="tl-horizon">La vraie ironie</div>
+            <div class="tl-title" style="color:var(--or)">Le Frexit accélère l'effondrement du modèle socialiste</div>
+            <div class="tl-text">Mais par crise et chaos — pas par réforme libérale. Ce n'est pas une victoire, c'est un désastre pour tout le monde, à commencer par ceux qui n'ont pas de capital.</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Les 2 piliers du financement socialiste — et leur fragilité</div>
+        <div style="display:flex;flex-direction:column;gap:1rem;">
+          <div class="annotation annotation-rouge">
+            <div class="ann-title">Pilier 1 — Emprunt à taux bas</div>
+            <div class="ann-text">La France finance ses déficits chroniques grâce à la crédibilité de la zone euro et de la BCE. Hors UE : ce filet institutionnel disparaît. Les marchés exigeront une prime de risque souveraine massive.</div>
+            <div class="ann-figure" style="color:var(--rouge-vif)">OAT 3,8% → 8–15%<br><span style="font-family:'IBM Plex Sans',sans-serif;font-size:0.72rem;font-weight:300;color:var(--blanc-dim)">+130 à +400 Md€/an de charge supplémentaire</span></div>
+          </div>
+          <div class="annotation annotation-or">
+            <div class="ann-title">Pilier 2 — Croissance économique</div>
+            <div class="ann-text">Les cotisations sociales sont assises sur la masse salariale. Moins de croissance = moins de cotisants = moins de recettes = déficits sociaux qui s'envolent.</div>
+            <div class="ann-figure" style="color:var(--or)">PIB –6 à –12% en 5 ans<br><span style="font-family:'IBM Plex Sans',sans-serif;font-size:0.72rem;font-weight:300;color:var(--blanc-dim)">Baisse directe des recettes de Sécu</span></div>
+          </div>
+          <div class="annotation annotation-violet">
+            <div class="ann-title">Retraite à répartition : vulnérabilité maximale</div>
+            <div class="ann-text">Le système français est intégralement dépendant du ratio actifs/retraités. Choc démographique + choc économique simultanés = déficits insoutenables sans réforme radicale ou inflation galopante.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-strip">
+    <span>Sources : INSEE · Sécu.fr · Horloge de la dette publique · AFT · Données 2025–2026</span>
+    <span>Horizons : 5 ans → 10 ans</span>
+  </div>
+</div>
+
+<!-- PANEL 4 — CE QUI NE CHANGE PAS -->
+<div class="panel" id="p4">
+  <div class="panel-header">
+    <div class="panel-num">04</div>
+    <div class="panel-title-block">
+      <div class="panel-horizon">Le point que personne ne dit</div>
+      <div class="panel-title">Ce qui ne change PAS</div>
+      <div class="panel-desc">Les arguments du camp Frexit reposent sur des promesses que le Frexit ne peut pas tenir. Pas par mauvaise foi — mais parce que ces problèmes ne viennent pas de l'UE.</div>
+    </div>
+    <div class="alert-badge alert-note">Déconstruction</div>
+  </div>
+  <div class="panel-body">
+
+    <div class="annotation-row">
+      <div class="annotation annotation-rouge">
+        <div class="ann-title">❌ Promesse : "On va arrêter l'immigration"</div>
+        <div class="ann-text"><strong>Réalité :</strong> Schengen est juridiquement séparable de l'UE. La Norvège et l'Islande sont dans Schengen sans être membres de l'UE. Surtout : la majorité de l'immigration extra-européenne en France ne vient pas d'accords UE — elle vient du droit national français, des conventions bilatérales, et du droit d'asile international.</div>
+        <div class="tag-row">
+          <span class="tag">Schengen ≠ UE</span>
+          <span class="tag">Droit national inchangé</span>
+        </div>
+      </div>
+      <div class="annotation annotation-rouge">
+        <div class="ann-title">❌ Promesse : "On va retrouver notre souveraineté fiscale"</div>
+        <div class="ann-text"><strong>Réalité :</strong> La France pratique déjà l'un des niveaux de prélèvements les plus élevés au monde — sans pression européenne particulière. 43,6% de PIB en prélèvements obligatoires en 2025. Les règles OCDE sur l'évasion fiscale (Pilier 2) sont distinctes de l'UE. Le socialisme fiscal est une décision souveraine française.</div>
+        <div class="tag-row">
+          <span class="tag">43,6% prélèvements</span>
+          <span class="tag">Source : INSEE 2026</span>
+        </div>
+      </div>
+      <div class="annotation annotation-rouge">
+        <div class="ann-title">❌ Promesse : "On va retrouver notre monnaie et contrôler l'économie"</div>
+        <div class="ann-text"><strong>Réalité :</strong> La réintroduction du franc signifie que la Banque de France sera seule face aux marchés pour financer 3 482 Md€ de dette. La "souveraineté monétaire" devient rapidement de la monétisation — c'est-à-dire de l'inflation.</div>
+        <div class="tag-row">
+          <span class="tag">Argentine 2001</span>
+          <span class="tag">Turquie 2021</span>
+        </div>
+      </div>
+      <div class="annotation annotation-vert">
+        <div class="ann-title">✅ En revanche : ce que le Frexit changerait vraiment</div>
+        <div class="ann-text">La France ne serait plus le vecteur d'export de son modèle réglementaire en Europe. RGPD, DSA, surveillance fiscale, réseaux sociaux — tout cela perdrait son levier européen. C'est réel. Mais c'est un effet sur les autres pays, pas une libéralisation pour les Français eux-mêmes.</div>
+        <div class="tag-row">
+          <span class="tag">Effet sur l'Europe</span>
+          <span class="tag">Pas sur la France domestique</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="verdict-box">
+      <div class="verdict-title">La vraie question que personne ne pose</div>
+      <div class="verdict-text">
+        Le Frexit solutionnerait-il le socialisme français ? Non. Il le rendrait insolvable, pas libéral. La différence est fondamentale. Un État socialiste qui s'effondre financièrement ne devient pas un État libéral — il devient un État en crise, qui taxe encore plus, qui coupe les services, et qui cherche des boucs émissaires.<br><br>
+        <strong>Peut-on réformer la France dans l'UE ?</strong> C'est la vraie question. Ou faut-il accepter que l'effondrement fiscal soit la seule sortie ? Ce sont deux diagnostics très différents, avec des implications très différentes pour ceux qui ont un patrimoine à protéger — et pour ceux qui n'en ont pas.
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-strip">
+    <span>Analyse basée sur données INSEE, AFT, DGDDI, S&P · Avril 2026</span>
+    <span>Horizons : structurel</span>
+  </div>
+</div>
+
+<!-- PANEL 5 — VERDICT -->
+<div class="panel" id="p5">
+  <div class="panel-header">
+    <div class="panel-num">∑</div>
+    <div class="panel-title-block">
+      <div class="panel-horizon">Synthèse finale</div>
+      <div class="panel-title">Le Verdict Prospectif</div>
+      <div class="panel-desc">Tableau de bord consolidé — à 1 an, 5 ans, 10 ans.</div>
+    </div>
+    <div class="alert-badge alert-critique">Lecture froide</div>
+  </div>
+  <div class="panel-body">
+
+    <div class="section-label">Tableau de bord — impacts consolidés post-Frexit</div>
+    <div class="scenario-grid" style="grid-template-columns: 200px 1fr 1fr 1fr;">
+      <div class="sg-head">Indicateur</div>
+      <div class="sg-head">An +1</div>
+      <div class="sg-head">An +5</div>
+      <div class="sg-head">An +10</div>
+
+      <div class="sg-label">Taux souverain</div>
+      <div class="sg-cell cell-danger"><span class="val-big">8–12%</span><span class="val-sub">Choc immédiat marchés</span></div>
+      <div class="sg-cell cell-warn"><span class="val-big">6–9%</span><span class="val-sub">Si crédibilité rétablie</span></div>
+      <div class="sg-cell cell-warn"><span class="val-big">5–7%</span><span class="val-sub">Scénario optimiste seulement</span></div>
+
+      <div class="sg-label">PIB (cumulé)</div>
+      <div class="sg-cell cell-danger"><span class="val-big">–5 à –8%</span><span class="val-sub">Choc commerce + investissement</span></div>
+      <div class="sg-cell cell-danger"><span class="val-big">–10 à –18%</span><span class="val-sub">Récession structurelle</span></div>
+      <div class="sg-cell cell-warn"><span class="val-big">Dépend</span><span class="val-sub">Des réformes intérieures</span></div>
+
+      <div class="sg-label">Inflation</div>
+      <div class="sg-cell cell-danger"><span class="val-big">+5–8 pts</span><span class="val-sub">Choc import + dépréciation</span></div>
+      <div class="sg-cell cell-danger"><span class="val-big">Cumulé +15–25 pts</span><span class="val-sub">Si monétisation</span></div>
+      <div class="sg-cell cell-warn"><span class="val-big">Stabilisation ?</span><span class="val-sub">Si rigueur brutale</span></div>
+
+      <div class="sg-label">Charge de la dette</div>
+      <div class="sg-cell cell-danger"><span class="val-big">~100–200 Md€</span><span class="val-sub">vs 67 Md€ aujourd'hui</span></div>
+      <div class="sg-cell cell-danger"><span class="val-big">Ingérable</span><span class="val-sub">Sans restructuration</span></div>
+      <div class="sg-cell cell-danger"><span class="val-big">Défaut probable</span><span class="val-sub">Scénario central</span></div>
+
+      <div class="sg-label">Immigration</div>
+      <div class="sg-cell cell-ok"><span class="val-big">≈ Inchangée</span><span class="val-sub">Schengen = UE, droit national</span></div>
+      <div class="sg-cell cell-ok"><span class="val-big">≈ Inchangée</span><span class="val-sub">Décision française seule</span></div>
+      <div class="sg-cell cell-ok"><span class="val-big">≈ Inchangée</span><span class="val-sub">Sauf refonte totale lois FR</span></div>
+
+      <div class="sg-label">Socialisme domestique</div>
+      <div class="sg-cell cell-ok"><span class="val-big">Intact</span><span class="val-sub">Lois françaises restent françaises</span></div>
+      <div class="sg-cell cell-danger"><span class="val-big">En crise</span><span class="val-sub">Financement effondré</span></div>
+      <div class="sg-cell cell-danger"><span class="val-big">Dégradé</span><span class="val-sub">Services publics appauvris</span></div>
+    </div>
+
+    <div class="verdict-box">
+      <div class="verdict-title">Conclusion — L'amputation sans anesthésie</div>
+      <div class="verdict-text">
+        Le Frexit, c'est amputer une jambe gangrenée sans anesthésie ni thérapie alternative. L'UE est effectivement un amplificateur du socialisme français vers l'Europe — le diagnostic initial est juste. Mais le Frexit n'est pas un antidote : il prive la France du filet institutionnel qui rend le socialisme français <em>solvable</em>.<br><br>
+        Le résultat n'est pas un pays libéral avec un petit État. C'est un pays avec les mêmes dépenses publiques, les mêmes prélèvements, les mêmes lois — mais une dette insoutenable, des taux explosifs, et une inflation qui détruit le pouvoir d'achat de ceux qui n'ont pas de protection patrimoniale.<br><br>
+        <strong>La question que les souverainistes refusent de poser :</strong> après le Frexit, qui réforme quoi, comment, avec quel mandat politique ?
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-strip">
+    <span>Sources consolidées : INSEE · AFT · DGDDI · S&P · Fitch · Caisse des Dépôts · Oxford Economics</span>
+    <span>Infographie : données à jour — Avril 2026</span>
+  </div>
+</div>
+
+<script>
+function showPanel(idx) {
+  document.querySelectorAll('.panel').forEach((p, i) => {
+    p.classList.toggle('active', i === idx);
+  });
+  document.querySelectorAll('.nav-tab').forEach((t, i) => {
+    t.classList.toggle('active', i === idx);
+  });
+}
+</script>
+</body>
+</html>
